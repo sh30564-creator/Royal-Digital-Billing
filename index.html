@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00796b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>رائل ڈیجیٹل بلنگ - Multi-Shop</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 10px;
+        }
+        .container {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 520px;
+            margin: auto;
+        }
+        .header {
+            background-color: #00796b;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 17px;
+            font-weight: bold;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 12px 0;
+        }
+        .tab-btn {
+            flex: 1 1 45%;
+            padding: 9px 5px;
+            background: #e0f2f1;
+            color: #00796b;
+            border: 1px solid #00796b;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .tab-btn.active {
+            background: #00796b;
+            color: white;
+        }
+        select, input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        .btn {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn:hover { background-color: #004d40; }
+        .btn-scan { background-color: #ff9800; color: white; border: none; font-weight: bold; }
+        .btn-whatsapp { background-color: #25d366; color: white; border: none; font-weight: bold; }
+        .btn-danger { background-color: #d9534f; color: white; border: none; font-weight: bold; }
+        .btn-install { background-color: #1976d2; color: white; border: none; font-weight: bold; }
+        .btn-small {
+            width: auto;
+            padding: 4px 7px;
+            margin: 2px;
+            font-size: 11px;
+            border-radius: 4px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .lock-box {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .section { display: none; }
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+            font-size: 12px;
+        }
+        th {
+            background-color: #00796b;
+            color: white;
+        }
+        .reader-box {
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            display: none;
+        }
+        .row-flex {
+            display: flex;
+            gap: 8px;
+        }
+        .badge-low {
+            background: #ffebee;
+            color: #c62828;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .key-badge {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 11px;
+            display: inline-block;
+        }
+        .status-suspended {
+            background: #ffebee;
+            color: #c62828;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 11px;
+            display: inline-block;
+        }
+        .install-tip {
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+        .backup-box {
+            background: #f9fbe7;
+            border: 1px solid #dce775;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .status-note {
+            font-size: 12px;
+            color: #37474f;
+            background: #eceff1;
+            padding: 6px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .cloud-box {
+            background: #e8f5e9;
+            border: 1px solid #81c784;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+        .slip-box {
+            background: #e8f5e9;
+            border: 1px solid #66bb6a;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: none;
+        }
+        .partial-box {
+            background: #fff8e1;
+            border: 1px solid #ffb300;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: none;
+        }
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f8e9;
+            padding: 8px;
+            border-radius: 6px;
+            margin: 6px 0;
+            font-size: 13px;
+        }
+        .check-row input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <span id="appTitle">رائل ڈیجیٹل بلنگ</span>
+            <select id="langSelect" style="width: auto; margin:0; padding: 5px;" onchange="changeLanguage()">
+                <option value="ur">اردو</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+
+        <div id="lockSection" style="margin-top: 15px;">
+            <div class="lock-box" id="lockMsg">⚠️ Multi-Shop Secure Access<br>ایڈمن پاسورڈ یا دکان کی پاس کی درج کریں۔</div>
+            <input type="text" id="passKey" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="پاسورڈ یا پاس کی درج کریں" onkeydown="if(event.key==='Enter'){unlockApp();}">
+            <button type="button" class="btn" id="unlockBtn">ایپ ان لاک کریں</button>
+            <button type="button" class="btn btn-whatsapp" onclick="contactAdmin()" id="waBtn">واٹس ایپ پر رابطہ کریں</button>
+            <button type="button" class="btn btn-install" onclick="triggerInstall()" id="installBtn">📲 ایپ موبائل میں انسٹال کریں</button>
+            <div class="install-tip" id="installTip">
+                اگر انسٹال بٹن خود بخود پرامپٹ نہ کرے، تو کروم کے اوپر ⋮ مینو میں جا کر <b>Install app</b> یا <b>Add to Home screen</b> دبائیں۔
+            </div>
+        </div>
+
+        <div id="mainApp" class="section">
+            <div class="status-note" id="storageStatusNote">
+                🛡️ Multi-Shop Access Active: ہر دکان کا ڈیٹا اور پاس کی سیکیورٹی محفوظ ہے۔
+            </div>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active" onclick="switchTab('billingTab', this)" id="tabBill">🧾 بلنگ</button>
+                <button type="button" class="tab-btn" onclick="switchTab('stockTab', this)" id="tabStock">📦 اسٹاک</button>
+                <button type="button" class="tab-btn" onclick="switchTab('udhaarTab', this)" id="tabUdhaar">📒 ادھار</button>
+                <button type="button" class="tab-btn" onclick="switchTab('keysTab', this)" id="tabKeys">🏪 ملٹی شاپ / کیز</button>
+            </div>
+
+            <div id="billingTab" class="tab-content">
+                <div class="row-flex">
+                    <input type="text" id="custName" placeholder="گاہک کا نام درج کریں (ادھار کے لیے ضروری)">
+                    <input type="tel" id="custPhone" placeholder="موبائل نمبر (مثلاً 03001234567)">
+                </div>
+                
+                <button type="button" class="btn btn-scan" onclick="startScanner('bill')" id="btnScanBill">📷 بارکوڈ سکین کر کے بل بنائیں</button>
+                <div id="readerBill" class="reader-box"></div>
+
+                <select id="selectStockItem" onchange="fillFromStock()">
+                    <option value="">-- اسٹاک سے آئٹم منتخب کریں --</option>
+                </select>
+
+                <div class="row-flex">
+                    <input type="text" id="billItemName" placeholder="آئٹم کا نام">
+                    <input type="number" id="billItemPrice" placeholder="قیمت">
+                    <input type="number" id="billItemQty" value="1" min="1" placeholder="تعداد" style="width: 80px;">
+                </div>
+                <input type="hidden" id="billItemCode">
+
+                <button type="button" class="btn" onclick="addToBill()" id="btnAddBill">➕ بل میں شامل کریں</button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="thBItem">آئٹم</th>
+                            <th id="thBQty">تعداد</th>
+                            <th id="thBPrice">کل</th>
+                            <th id="thBAct">حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billTableBody"></tbody>
+                </table>
+
+                <h3 style="text-align: left; margin: 12px 0; color: #00796b;">
+                    <span id="lblTotal">کل بل:</span> <span id="grandTotal">0</span> <span id="lblRs">روپیہ</span>
+                </h3>
+
+                <div class="row-flex">
+                    <button type="button" class="btn" style="background:#2e7d32;" onclick="completeSale('cash')" id="btnCash">💵 نقد بل مکمل کریں</button>
+                    <button type="button" class="btn" style="background:#e65100;" onclick="completeSale('udhaar')" id="btnUdhaar">📒 ادھار کھاتہ میں ڈالیں</button>
+                </div>
+            </div>
+
+            <div id="stockTab" class="tab-content" style="display: none;">
+                <h4 style="margin: 5px 0; color: #00796b;" id="stockHeading">نیا اسٹاک درج یا اپ ڈیٹ کریں</h4>
+                
+                <button type="button" class="btn btn-scan" onclick="startScanner('stock')" id="btnScanStock">📷 بارکوڈ سکین کریں</button>
+                <div id="readerStock" class="reader-box"></div>
+
+                <input type="text" id="stockCode" placeholder="بارکوڈ نمبر (یا خالی چھوڑیں)">
+                <input type="text" id="stockName" placeholder="آئٹم کا نام (مثلاً: کوک 1.5 لیٹر)">
+                <div class="row-flex">
+                    <input type="number" id="stockPrice" placeholder="فی عدد قیمت">
+                    <input type="number" id="stockQty" placeholder="کل تعداد (اسٹاک)">
+                </div>
+                <button type="button" class="btn" onclick="saveStock()" id="btnSaveStock">💾 اسٹاک محفوظ کریں</button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="thSName">آئٹم / کوڈ</th>
+                            <th id="thSPrice">قیمت</th>
+                            <th id="thSQty">بقایا اسٹاک</th>
+                            <th id="thSAct">عمل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="udhaarTab" class="tab-content" style="display: none;">
+                <h4 style="margin: 5px 0; color: #00796b;" id="udhaarHeading">گاہکوں کے ادھار کی فہرست</h4>
+                <div style="background: #ffebee; padding: 10px; border-radius: 6px; text-align: center; font-weight: bold; color: #c62828; margin-bottom: 10px;">
+                    <span id="lblTotalUdhaar">کل واجب الادا ادھار:</span> <span id="totalUdhaarSum">0</span> <span id="lblRs2">روپیہ</span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="thUCust">گاہک / فون</th>
+                            <th id="thUAmount">بقایا رقم</th>
+                            <th id="thUDate">آخری تاریخ</th>
+                            <th id="thUAct">عمل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="udhaarTableBody"></tbody>
+                </table>
+
+                <div id="partialRecoveryBox" class="partial-box">
+                    <h4 style="margin: 0 0 6px 0; color: #e65100;" id="partialHeading">💰 جزوی وصولی (رقم منفی کریں)</h4>
+                    <div id="partialCustInfo" style="font-size: 13px; font-weight: bold; margin-bottom: 6px;"></div>
+                    <input type="hidden" id="partialCustIndex">
+                    <input type="number" id="partialPaidAmount" placeholder="وصول شدہ رقم درج کریں (مثلاً 3000)">
+                    <input type="text" id="partialDateInput" placeholder="تاریخ (خالی چھوڑیں تو آج کی تاریخ لگے گی)">
+                    <div class="row-flex">
+                        <button type="button" class="btn" style="background:#ef6c00;" onclick="applyPartialRecovery()" id="btnApplyPartial">✅ بقایا میں سے منفی کریں</button>
+                        <button type="button" class="btn" style="background:#757575;" onclick="closePartialBox()" id="btnCancelPartial">✖ بند کریں</button>
+                    </div>
+                </div>
+
+                <div id="slipPreviewBox" class="slip-box">
+                    <h4 style="margin: 0 0 6px 0; color: #1b5e20;" id="slipHeading">🧾 گاہک کی بل / ادھار سلپ</h4>
+                    <input type="hidden" id="slipTargetPhone">
+                    <textarea id="slipTextArea" rows="9" style="font-size: 13px; background: #fff;"></textarea>
+                    <div class="row-flex">
+                        <button type="button" class="btn" style="background:#1976d2;" onclick="copySlipText()" id="btnCopySlip">📋 سلپ کاپی کریں</button>
+                        <button type="button" class="btn btn-whatsapp" onclick="sendSlipWhatsApp()" id="btnSendSlipWA">📲 واٹس ایپ پر بھیجیں</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="keysTab" class="tab-content" style="display: none;">
+                <h4 style="margin: 5px 0; color: #00796b;" id="keysHeading">Multi-Shop Admin & Secure Access</h4>
+
+                <input type="text" id="shopOwnerName" placeholder="دکان کا نام (مثلاً: Royal Cold Point / علی سٹور)">
+                <div class="row-flex">
+                    <input type="text" id="customPassKey" placeholder="پاس کی (خالی چھوڑیں تو خود بنے گی)">
+                    <button type="button" class="btn" style="width: auto; background:#455a64;" onclick="generateRandomKey()" id="btnGenKey">🎲 خود بنائیں</button>
+                </div>
+                <input type="text" id="shopOwnerPhone" placeholder="دکان دار کا واٹس ایپ نمبر (اختیاری، مثلاً: 923001234567)">
+
+                <div class="check-row">
+                    <input type="checkbox" id="bindDeviceCheck">
+                    <label for="bindDeviceCheck" id="lblBindDevice">🔒 ڈیوائس بائنڈنگ فعال رکھیں (صرف ایک ہی ڈیوائس/براؤزر تک محدود)</label>
+                </div>
+
+                <button type="button" class="btn" onclick="createPassKey()" id="btnCreateKey">🔑 دکان اور پاس کی محفوظ کریں</button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="thKShop">دکان / حالت</th>
+                            <th id="thKKey">پاس کی / ڈیوائس</th>
+                            <th id="thKAct">کنٹرول</th>
+                        </tr>
+                    </thead>
+                    <tbody id="keysTableBody"></tbody>
+                </table>
+
+                <div class="cloud-box">
+                    <h4 style="margin: 0 0 6px 0; color: #1b5e20;">☁️ Firebase کلاؤڈ سنک (نئے موبائل میں خودکار ڈیٹا واپسی)</h4>
+                    <div id="firebaseStatusBadge" style="font-weight: bold; margin-bottom: 6px; color: #b71c1c;">حالت: Firebase Database URL ابھی سیٹ نہیں ہوا</div>
+                    <input type="text" id="firebaseDbUrlInput" placeholder="Firebase Realtime Database URL (مثلاً: https://your-app-default-rtdb.firebaseio.com)">
+                    <div class="row-flex">
+                        <button type="button" class="btn" style="background:#2e7d32;" onclick="saveFirebaseConfig()">☁️ Firebase محفوظ کریں</button>
+                        <button type="button" class="btn" style="background:#1565c0;" onclick="syncAllToCloud(true)">🔄 ابھی کلاؤڈ پر بھیجیں</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="backup-box">
+                <h4 style="margin: 0 0 6px 0; color: #33691e;" id="backupHeading">🛡️ اسٹاک اور ادھار ڈیٹا سیکیورٹی (Backup / Restore)</h4>
+                <div class="row-flex">
+                    <button type="button" class="btn" style="background:#558b2f;" onclick="exportBackup()" id="btnExportBackup">📤 بیک اپ بنائیں</button>
+                    <button type="button" class="btn" style="background:#00695c;" onclick="downloadBackupFile()" id="btnDownloadBackup">💾 فائل محفوظ کریں</button>
+                </div>
+                <button type="button" class="btn" style="background:#0277bd;" onclick="importBackup()" id="btnImportBackup">📥 بیک اپ واپس لائیں</button>
+                <textarea id="backupText" rows="3" placeholder="بیک اپ کوڈ یہاں ظاہر ہوگا یا پرانا بیک اپ کوڈ یہاں پیسٹ کر کے واپس لائیں..." style="font-size: 12px;"></textarea>
+            </div>
+
+            <button type="button" class="btn btn-danger" style="margin-top: 15px;" onclick="lockApp()" id="btnLogout">🔒 لاک / لاگ آؤٹ کریں</button>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = "admin123";
+        const RESTRICTED_SHOP_KEYS = ["Baba"];
+        const ADMIN_WHATSAPP = "923444402151";
+        const DEVICE_ID_KEY = "rdb_device_fingerprint_id";
+        const FIREBASE_URL_STORAGE_KEY = "rdb_firebase_db_url";
+        const PERMANENT_FIREBASE_URL = "";
+
+        let currentRole = "admin";
+        let activeShopId = "default_shop";
+        let activeShopName = "";
+
+        let memoryStore = {
+            royal_inventory: [],
+            royal_udhaar: [],
+            royal_pass_keys: []
+        };
+
+        function isLocalStorageAvailable() {
+            try {
+                const testKey = "__rdb_test__";
+                localStorage.setItem(testKey, "1");
+                localStorage.removeItem(testKey);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        const storageSupported = isLocalStorageAvailable();
+
+        function getFirebaseDbUrl() {
+            if (PERMANENT_FIREBASE_URL && PERMANENT_FIREBASE_URL.trim()) {
+                return PERMANENT_FIREBASE_URL.trim().replace(/\/+$/, "");
+            }
+            try {
+                if (storageSupported) {
+                    const saved = localStorage.getItem(FIREBASE_URL_STORAGE_KEY);
+                    if (saved && saved.trim()) {
+                        return saved.trim().replace(/\/+$/, "");
+                    }
+                }
+            } catch (e) {}
+            return "";
+        }
+
+        function saveFirebaseConfig() {
+            const inputEl = document.getElementById('firebaseDbUrlInput');
+            const val = (inputEl ? inputEl.value : "").trim().replace(/\/+$/, "");
+            if (!val || !val.startsWith("https://")) {
+                alert("براہ کرم درست Firebase Realtime Database URL لکھیں جو https:// سے شروع ہو۔");
+                return;
+            }
+            try {
+                if (storageSupported) {
+                    localStorage.setItem(FIREBASE_URL_STORAGE_KEY, val);
+                }
+            } catch (e) {}
+            updateFirebaseBadge();
+            syncAllToCloud(true);
+        }
+
+        function updateFirebaseBadge() {
+            const badge = document.getElementById('firebaseStatusBadge');
+            const inputEl = document.getElementById('firebaseDbUrlInput');
+            const url = getFirebaseDbUrl();
+            if (inputEl && url && !inputEl.value) {
+                inputEl.value = url;
+            }
+            if (!badge) return;
+            if (url) {
+                badge.style.color = "#1b5e20";
+                badge.innerText = "حالت: Firebase کلاؤڈ سنک فعال ہے (ڈیٹا خود بخود محفوظ اور بحال ہوگا)";
+            } else {
+                badge.style.color = "#b71c1c";
+                badge.innerText = "حالت: Firebase Database URL ابھی سیٹ نہیں ہوا (لوکل موڈ فعال)";
+            }
+        }
+
+        function sanitizePathSegment(str) {
+            return String(str || "default_shop").replace(/[^a-zA-Z0-9_-]/g, "_");
+        }
+
+        function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            return fetch(url, { ...options, signal: controller.signal })
+                .finally(() => clearTimeout(timer));
+        }
+
+        async function pushShopDataToCloud(shopId, invArr, udhArr) {
+            const dbUrl = getFirebaseDbUrl();
+            if (!dbUrl) return;
+            const safeId = sanitizePathSegment(shopId);
+            const payload = {
+                inventory: Array.isArray(invArr) ? invArr : [],
+                udhaarList: Array.isArray(udhArr) ? udhArr : [],
+                updatedAt: new Date().toISOString()
+            };
+            try {
+                await fetchWithTimeout(`${dbUrl}/royal_billing/shops/${safeId}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {}
+        }
+
+        async function pushPassKeysToCloud(keysArr) {
+            const dbUrl = getFirebaseDbUrl();
+            if (!dbUrl) return;
+            try {
+                await fetchWithTimeout(`${dbUrl}/royal_billing/pass_keys.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(Array.isArray(keysArr) ? keysArr : [])
+                });
+            } catch (e) {}
+        }
+
+        async function pullShopDataFromCloud(shopId) {
+            const dbUrl = getFirebaseDbUrl();
+            if (!dbUrl) return null;
+            const safeId = sanitizePathSegment(shopId);
+            try {
+                const res = await fetchWithTimeout(`${dbUrl}/royal_billing/shops/${safeId}.json`);
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (!data || typeof data !== "object") return null;
+                return {
+                    inventory: Array.isArray(data.inventory) ? data.inventory : [],
+                    udhaarList: normalizeUdhaarEntries(Array.isArray(data.udhaarList) ? data.udhaarList : [])
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function pullPassKeysFromCloud() {
+            const dbUrl = getFirebaseDbUrl();
+            if (!dbUrl) return null;
+            try {
+                const res = await fetchWithTimeout(`${dbUrl}/royal_billing/pass_keys.json`);
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (!Array.isArray(data)) return null;
+                return normalizePassKeysList(data);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function syncAllToCloud(showAlert = false) {
+            const dbUrl = getFirebaseDbUrl();
+            if (!dbUrl) {
+                if (showAlert) alert("پہلے Firebase Database URL درج کر کے محفوظ کریں۔");
+                return;
+            }
+            await pushShopDataToCloud(activeShopId, inventory, udhaarList);
+            if (currentRole === "admin") {
+                await pushPassKeysToCloud(passKeysList);
+            }
+            if (showAlert) {
+                alert("تمام ڈیٹا Firebase کلاؤڈ پر محفوظ کر دیا گیا ہے!");
+            }
+        }
+
+        function getOrCreateDeviceId() {
+            try {
+                if (storageSupported) {
+                    let devId = localStorage.getItem(DEVICE_ID_KEY);
+                    if (!devId) {
+                        devId = "DEV-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+                        localStorage.setItem(DEVICE_ID_KEY, devId);
+                    }
+                    return devId;
+                }
+            } catch (e) {}
+            return "SESSION-DEV";
+        }
+
+        const currentDeviceId = getOrCreateDeviceId();
+
+        function safeLoad(key, fallback) {
+            try {
+                if (storageSupported) {
+                    const raw = localStorage.getItem(key);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            memoryStore[key] = parsed;
+                            return parsed;
+                        }
+                    }
+                }
+            } catch (e) {}
+            return Array.isArray(memoryStore[key]) ? memoryStore[key] : fallback;
+        }
+
+        function safeSave(key, data) {
+            memoryStore[key] = Array.isArray(data) ? data : [];
+            if (!storageSupported) {
+                return false;
+            }
+            try {
+                const serialized = JSON.stringify(memoryStore[key]);
+                localStorage.setItem(key, serialized);
+                return localStorage.getItem(key) !== null;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getShopStorageKeys(shopId) {
+            if (!shopId || shopId === "default_shop") {
+                return {
+                    invKey: "royal_inventory",
+                    udhKey: "royal_udhaar"
+                };
+            }
+            return {
+                invKey: "royal_inventory_" + shopId,
+                udhKey: "royal_udhaar_" + shopId
+            };
+        }
+
+        function normalizeCustomerName(name) {
+            return (name || "").trim().replace(/\s+/g, " ").toLowerCase();
+        }
+
+        function cleanPhoneNumber(phone) {
+            let digits = (phone || "").replace(/[^0-9]/g, "");
+            if (digits.startsWith("00")) {
+                digits = digits.slice(2);
+            }
+            if (digits.startsWith("0") && digits.length === 11) {
+                digits = "92" + digits.slice(1);
+            }
+            return digits;
+        }
+
+        function getTodayFormatted() {
+            return new Date().toLocaleDateString('ur-PK', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function normalizeUdhaarEntries(list) {
+            if (!Array.isArray(list)) return [];
+            const merged = [];
+            list.forEach(entry => {
+                const rawName = (entry.customer || "").trim().replace(/\s+/g, " ");
+                if (!rawName) return;
+                const normKey = normalizeCustomerName(rawName);
+                const amountNum = parseFloat(entry.amount) || 0;
+                const phoneVal = (entry.phone || "").trim();
+                const dateStr = entry.date || getTodayFormatted();
+
+                let entriesArr = [];
+                if (Array.isArray(entry.entries) && entry.entries.length > 0) {
+                    entriesArr = entry.entries.map(en => ({
+                        type: en.type === "payment" ? "payment" : "credit",
+                        amount: parseFloat(en.amount) || 0,
+                        date: en.date || dateStr,
+                        items: Array.isArray(en.items) ? en.items : []
+                    }));
+                } else {
+                    entriesArr = [{
+                        type: "credit",
+                        amount: amountNum,
+                        date: dateStr,
+                        items: Array.isArray(entry.items) ? entry.items : []
+                    }];
+                }
+
+                const existing = merged.find(m => normalizeCustomerName(m.customer) === normKey);
+                if (existing) {
+                    existing.amount = Math.max(0, (parseFloat(existing.amount) || 0) + amountNum);
+                    if (phoneVal && !existing.phone) {
+                        existing.phone = phoneVal;
+                    }
+                    existing.date = dateStr;
+                    existing.entries = existing.entries.concat(entriesArr);
+                } else {
+                    merged.push({
+                        customer: rawName,
+                        phone: phoneVal,
+                        amount: Math.max(0, amountNum),
+                        date: dateStr,
+                        entries: entriesArr
+                    });
+                }
+            });
+            return merged;
+        }
+
+        function normalizePassKeysList(list) {
+            if (!Array.isArray(list)) return [];
+            return list.map((item, idx) => ({
+                id: item.id || ("shop_" + idx + "_" + (item.key || "k")),
+                shop: item.shop || "Shop",
+                key: item.key || "",
+                phone: item.phone || "",
+                date: item.date || getTodayFormatted(),
+                active: item.active !== false,
+                deviceLocked: item.deviceLocked === true,
+                boundDeviceId: item.boundDeviceId || ""
+            }));
+        }
+
+        function loadShopData(shopId) {
+            const keys = getShopStorageKeys(shopId);
+            inventory = safeLoad(keys.invKey, []);
+            udhaarList = normalizeUdhaarEntries(safeLoad(keys.udhKey, []));
+        }
+
+        function hydrateShopDataFromCloud(shopId) {
+            pullShopDataFromCloud(shopId).then(cloudData => {
+                if (!cloudData) return;
+                const keys = getShopStorageKeys(shopId);
+                const hasLocalInv = inventory.length > 0;
+                const hasLocalUdh = udhaarList.length > 0;
+
+                if (cloudData.inventory.length > 0 || !hasLocalInv) {
+                    inventory = cloudData.inventory;
+                    safeSave(keys.invKey, inventory);
+                }
+                if (cloudData.udhaarList.length > 0 || !hasLocalUdh) {
+                    udhaarList = cloudData.udhaarList;
+                    safeSave(keys.udhKey, udhaarList);
+                }
+                renderStock();
+                renderUdhaar();
+            }).catch(() => {});
+        }
+
+        function saveShopInventory() {
+            const keys = getShopStorageKeys(activeShopId);
+            safeSave(keys.invKey, inventory);
+            pushShopDataToCloud(activeShopId, inventory, udhaarList);
+        }
+
+        function saveShopUdhaar() {
+            const keys = getShopStorageKeys(activeShopId);
+            safeSave(keys.udhKey, udhaarList);
+            pushShopDataToCloud(activeShopId, inventory, udhaarList);
+        }
+
+        let passKeysList = normalizePassKeysList(safeLoad('royal_pass_keys', []));
+        let inventory = [];
+        let udhaarList = [];
+        loadShopData("default_shop");
+
+        let currentBill = [];
+        let html5QrCode = null;
+        let isScannerBusy = false;
+        let deferredPrompt = null;
+
+        function buildShareLink(item) {
+            const payload = {
+                id: item.id,
+                shop: item.shop,
+                key: item.key,
+                phone: item.phone || "",
+                date: item.date || getTodayFormatted(),
+                active: item.active !== false,
+                deviceLocked: item.deviceLocked === true,
+                fbUrl: getFirebaseDbUrl()
+            };
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            const baseUrl = window.location.href.split("#")[0].split("?")[0];
+            return `${baseUrl}?invite=${encodeURIComponent(encoded)}`;
+        }
+
+        function checkInviteFromUrl() {
+            updateFirebaseBadge();
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const inviteCode = params.get("invite");
+                if (!inviteCode) return;
+
+                const parsed = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(inviteCode)))));
+                if (!parsed || !parsed.key) return;
+
+                if (parsed.fbUrl && !getFirebaseDbUrl() && storageSupported) {
+                    localStorage.setItem(FIREBASE_URL_STORAGE_KEY, parsed.fbUrl);
+                    updateFirebaseBadge();
+                }
+
+                passKeysList = normalizePassKeysList(safeLoad('royal_pass_keys', passKeysList));
+                const existingIdx = passKeysList.findIndex(k => k.key === parsed.key);
+                if (existingIdx === -1) {
+                    passKeysList.unshift({
+                        id: parsed.id || ("shop_" + Date.now().toString(36)),
+                        shop: parsed.shop || "Shop",
+                        key: parsed.key,
+                        phone: parsed.phone || "",
+                        date: parsed.date || getTodayFormatted(),
+                        active: parsed.active !== false,
+                        deviceLocked: parsed.deviceLocked === true,
+                        boundDeviceId: ""
+                    });
+                    safeSave('royal_pass_keys', passKeysList);
+                }
+
+                document.getElementById('passKey').value = parsed.key;
+                unlockApp(true);
+            } catch (e) {}
+        }
+
+        function applyRolePermissions() {
+            const isShopOnly = currentRole === "shop";
+            const keysTabBtn = document.getElementById('tabKeys');
+            const keysTabDiv = document.getElementById('keysTab');
+            const titleEl = document.getElementById('appTitle');
+
+            if (keysTabBtn) {
+                keysTabBtn.style.display = isShopOnly ? "none" : "";
+            }
+            if (isShopOnly && keysTabDiv) {
+                keysTabDiv.style.display = "none";
+            }
+
+            if (titleEl) {
+                if (isShopOnly) {
+                    titleEl.innerText = activeShopName || "Royal Cold Point";
+                } else {
+                    titleEl.innerText = document.getElementById('langSelect').value === 'en'
+                        ? "Royal Digital Billing"
+                        : "رائل ڈیجیٹل بلنگ";
+                }
+            }
+
+            const firstTabBtn = document.getElementById('tabBill');
+            const billingTabDiv = document.getElementById('billingTab');
+            if (isShopOnly && firstTabBtn && billingTabDiv) {
+                document.querySelectorAll('.tab-content').forEach(el => {
+                    if (el.id !== 'billingTab') el.style.display = 'none';
+                });
+                document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+                billingTabDiv.style.display = 'block';
+                firstTabBtn.classList.add('active');
+            }
+        }
+
+        (function setupPWA() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#00796b"/><text x="96" y="118" font-size="84" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold">R</text></svg>`;
+                const iconUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgIcon)));
+
+                const iconLink = document.createElement('link');
+                iconLink.rel = 'icon';
+                iconLink.type = 'image/svg+xml';
+                iconLink.href = iconUrl;
+                document.head.appendChild(iconLink);
+
+                const appleLink = document.createElement('link');
+                appleLink.rel = 'apple-touch-icon';
+                appleLink.href = iconUrl;
+                document.head.appendChild(appleLink);
+
+                if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+                    const manifestData = {
+                        name: "رائل ڈیجیٹل بلنگ",
+                        short_name: "رائل بلنگ",
+                        start_url: window.location.href,
+                        scope: "./",
+                        display: "standalone",
+                        background_color: "#f4f7f6",
+                        theme_color: "#00796b",
+                        icons: [
+                            {
+                                src: iconUrl,
+                                sizes: "192x192",
+                                type: "image/svg+xml",
+                                purpose: "any maskable"
+                            }
+                        ]
+                    };
+
+                    const manifestUrl = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestData));
+                    const manifestLink = document.createElement('link');
+                    manifestLink.rel = 'manifest';
+                    manifestLink.href = manifestUrl;
+                    document.head.appendChild(manifestLink);
+                }
+            } catch (e) {}
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function triggerInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    deferredPrompt = null;
+                });
+            } else {
+                const tip = document.getElementById('installTip');
+                tip.style.display = tip.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        function buildBackupString() {
+            const bundle = {
+                inventory: safeLoad(getShopStorageKeys(activeShopId).invKey, inventory),
+                udhaarList: normalizeUdhaarEntries(safeLoad(getShopStorageKeys(activeShopId).udhKey, udhaarList)),
+                passKeysList: normalizePassKeysList(safeLoad('royal_pass_keys', passKeysList)),
+                activeShopId,
+                savedAt: new Date().toISOString()
+            };
+            return btoa(unescape(encodeURIComponent(JSON.stringify(bundle))));
+        }
+
+        function exportBackup() {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const encoded = buildBackupString();
+            document.getElementById('backupText').value = encoded;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(encoded).catch(() => {});
+            }
+            alert(isEn ? "Backup code created and copied!" : "بیک اپ کوڈ تیار ہو گیا اور کاپی کر لیا گیا ہے!");
+        }
+
+        function downloadBackupFile() {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const encoded = buildBackupString();
+            document.getElementById('backupText').value = encoded;
+            const blob = new Blob([encoded], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "royal-digital-billing-backup.txt";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            alert(isEn ? "Backup file downloaded!" : "بیک اپ فائل موبائل میں محفوظ کر لی گئی ہے!");
+        }
+
+        function importBackup() {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const rawInput = document.getElementById('backupText').value.trim();
+            if (!rawInput) {
+                alert(isEn ? "Paste backup code first." : "پہلے بیک اپ کوڈ یہاں پیسٹ کریں۔");
+                return;
+            }
+            try {
+                const decoded = JSON.parse(decodeURIComponent(escape(atob(rawInput))));
+                if (!Array.isArray(decoded.inventory) || !Array.isArray(decoded.udhaarList)) {
+                    throw new Error("Invalid format");
+                }
+                inventory = decoded.inventory;
+                udhaarList = normalizeUdhaarEntries(decoded.udhaarList);
+                if (Array.isArray(decoded.passKeysList)) {
+                    passKeysList = normalizePassKeysList(decoded.passKeysList);
+                    safeSave('royal_pass_keys', passKeysList);
+                    pushPassKeysToCloud(passKeysList);
+                }
+
+                saveShopInventory();
+                saveShopUdhaar();
+
+                renderStock();
+                renderUdhaar();
+                if (currentRole === "admin") {
+                    renderPassKeys();
+                }
+                alert(isEn ? "Backup restored successfully!" : "آپ کا تمام اسٹاک اور ادھار ریکارڈ کامیابی سے واپس آ گیا ہے!");
+            } catch (e) {
+                alert(isEn ? "Invalid backup code." : "بیک اپ کوڈ درست نہیں ہے۔");
+            }
+        }
+
+        function openMainAppScreen(role, shopId, shopName) {
+            currentRole = role;
+            activeShopId = shopId || "default_shop";
+            activeShopName = shopName || "";
+            loadShopData(activeShopId);
+
+            const lockEl = document.getElementById('lockSection');
+            const mainEl = document.getElementById('mainApp');
+            if (lockEl) lockEl.style.setProperty('display', 'none', 'important');
+            if (mainEl) mainEl.style.setProperty('display', 'block', 'important');
+
+            applyRolePermissions();
+            updateFirebaseBadge();
+            renderStock();
+            renderUdhaar();
+            if (currentRole === "admin") {
+                renderPassKeys();
+            }
+        }
+
+        function unlockApp(isAutoInvite = false) {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const passInput = document.getElementById('passKey');
+            const enteredKey = (passInput ? passInput.value : "").trim();
+            passKeysList = normalizePassKeysList(safeLoad('royal_pass_keys', passKeysList));
+
+            if (enteredKey === ADMIN_PASSWORD) {
+                openMainAppScreen("admin", "default_shop", "");
+                setTimeout(() => {
+                    hydrateShopDataFromCloud(activeShopId);
+                    pullPassKeysFromCloud().then(cloudKeys => {
+                        if (cloudKeys && cloudKeys.length > 0) {
+                            passKeysList = cloudKeys;
+                            safeSave('royal_pass_keys', passKeysList);
+                            if (currentRole === "admin") renderPassKeys();
+                        }
+                    }).catch(() => {});
+                }, 50);
+                return;
+            }
+
+            const proceedWithShopLogin = (keysSource) => {
+                const matchedKeyObj = keysSource.find(k => k.key === enteredKey);
+                const isRestrictedKey = RESTRICTED_SHOP_KEYS.includes(enteredKey);
+
+                if (!matchedKeyObj && !isRestrictedKey) {
+                    return false;
+                }
+
+                if (matchedKeyObj && matchedKeyObj.active === false) {
+                    if (!isAutoInvite) {
+                        alert(isEn
+                            ? "This pass key is suspended by Admin."
+                            : "یہ پاس کی ایڈمن کی طرف سے معطل کر دی گئی ہے۔ براہ کرم ایڈمن سے رابطہ کریں۔");
+                    }
+                    return true;
+                }
+
+                if (matchedKeyObj && matchedKeyObj.deviceLocked === true) {
+                    if (!matchedKeyObj.boundDeviceId) {
+                        matchedKeyObj.boundDeviceId = currentDeviceId;
+                        safeSave('royal_pass_keys', keysSource);
+                        pushPassKeysToCloud(keysSource);
+                    } else if (matchedKeyObj.boundDeviceId !== currentDeviceId) {
+                        if (!isAutoInvite) {
+                            alert(isEn
+                                ? "This pass key is bound to another device. Contact Admin to reset device."
+                                : "یہ پاس کی کسی دوسرے ڈیوائس/براؤزر کے ساتھ لاک ہے۔ نیا ڈیوائس چلانے کے لیے ایڈمن سے ڈیوائس ری سیٹ کروائیں۔");
+                        }
+                        return true;
+                    }
+                }
+
+                if (isRestrictedKey) {
+                    currentRole = "shop";
+                    activeShopId = "default_shop";
+                    activeShopName = (matchedKeyObj && matchedKeyObj.shop) ? matchedKeyObj.shop : "Royal Cold Point";
+                } else {
+                    currentRole = "shop";
+                    activeShopId = matchedKeyObj.id;
+                    activeShopName = matchedKeyObj.shop || "Shop";
+                }
+
+                openMainAppScreen("shop", activeShopId, activeShopName);
+                setTimeout(() => {
+                    hydrateShopDataFromCloud(activeShopId);
+                }, 50);
+                return true;
+            };
+
+            if (proceedWithShopLogin(passKeysList)) {
+                return;
+            }
+
+            if (getFirebaseDbUrl()) {
+                pullPassKeysFromCloud().then(cloudKeys => {
+                    if (cloudKeys && cloudKeys.length > 0) {
+                        passKeysList = cloudKeys;
+                        safeSave('royal_pass_keys', passKeysList);
+                        if (proceedWithShopLogin(passKeysList)) {
+                            return;
+                        }
+                    }
+                    if (!isAutoInvite) {
+                        alert(isEn ? "Wrong password or pass key!" : "غلط پاسورڈ یا پاس کی! درست پاس کی درج کریں۔");
+                    }
+                }).catch(() => {
+                    if (!isAutoInvite) {
+                        alert(isEn ? "Wrong password or pass key!" : "غلط پاسورڈ یا پاس کی! درست پاس کی درج کریں۔");
+                    }
+                });
+            } else if (!isAutoInvite) {
+                alert(isEn ? "Wrong password or pass key!" : "غلط پاسورڈ یا پاس کی! درست پاس کی درج کریں۔");
+            }
+        }
+
+        async function lockApp() {
+            await stopScanner();
+            currentRole = "admin";
+            activeShopId = "default_shop";
+            activeShopName = "";
+            loadShopData("default_shop");
+            document.getElementById('lockSection').style.display = 'block';
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('passKey').value = '';
+        }
+
+        function contactAdmin() {
+            const msg = "السلام علیکم! مجھے رائل ڈیجیٹل بلنگ ایپ کے لیے پاس کی / پاسورڈ لینا ہے۔";
+            window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=` + encodeURIComponent(msg), '_blank');
+        }
+
+        async function switchTab(tabId, btn) {
+            if (currentRole === "shop" && tabId === "keysTab") {
+                return;
+            }
+            await stopScanner();
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            btn.classList.add('active');
+            if (tabId === 'stockTab') renderStock();
+            if (tabId === 'udhaarTab') renderUdhaar();
+            if (tabId === 'keysTab' && currentRole === "admin") {
+                updateFirebaseBadge();
+                renderPassKeys();
+            }
+        }
+
+        async function stopScanner() {
+            const readerBill = document.getElementById('readerBill');
+            const readerStock = document.getElementById('readerStock');
+
+            if (html5QrCode) {
+                try {
+                    if (html5QrCode.isScanning) {
+                        await html5QrCode.stop();
+                    }
+                } catch (e) {}
+                try {
+                    await html5QrCode.clear();
+                } catch (e) {}
+                html5QrCode = null;
+            }
+
+            readerBill.innerHTML = '';
+            readerStock.innerHTML = '';
+            readerBill.style.display = 'none';
+            readerStock.style.display = 'none';
+            isScannerBusy = false;
+        }
+
+        async function startScanner(mode) {
+            if (isScannerBusy) return;
+            isScannerBusy = true;
+
+            await stopScanner();
+            isScannerBusy = true;
+
+            const readerId = mode === 'bill' ? 'readerBill' : 'readerStock';
+            const readerDiv = document.getElementById(readerId);
+            readerDiv.style.display = 'block';
+            readerDiv.innerHTML = '';
+
+            try {
+                html5QrCode = new Html5Qrcode(readerId);
+                await html5QrCode.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 250, height: 100 } },
+                    async (decodedText) => {
+                        await stopScanner();
+                        if (mode === 'stock') {
+                            document.getElementById('stockCode').value = decodedText;
+                            const existing = inventory.find(item => item.code === decodedText);
+                            if (existing) {
+                                document.getElementById('stockName').value = existing.name;
+                                document.getElementById('stockPrice').value = existing.price;
+                            }
+                        } else {
+                            const found = inventory.find(item => item.code === decodedText);
+                            if (found) {
+                                document.getElementById('billItemCode').value = found.code;
+                                document.getElementById('billItemName').value = found.name;
+                                document.getElementById('billItemPrice').value = found.price;
+                                document.getElementById('billItemQty').value = 1;
+                            } else {
+                                document.getElementById('billItemCode').value = decodedText;
+                                document.getElementById('billItemName').value = "کوڈ: " + decodedText;
+                                alert("یہ بارکوڈ اسٹاک میں محفوظ نہیں ہے، براہ کرم قیمت درج کریں یا اسٹاک میں شامل کریں۔");
+                            }
+                        }
+                    },
+                    () => {}
+                );
+                isScannerBusy = false;
+            } catch (err) {
+                await stopScanner();
+                alert("کیمرہ آن نہیں ہو سکا: " + err);
+            }
+        }
+
+        function generateRandomKey() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "RDB-";
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('customPassKey').value = code;
+        }
+
+        function createPassKey() {
+            if (currentRole !== "admin") return;
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const shop = document.getElementById('shopOwnerName').value.trim();
+            let key = document.getElementById('customPassKey').value.trim();
+            const phone = document.getElementById('shopOwnerPhone').value.trim().replace(/[^0-9]/g, '');
+            const deviceLocked = document.getElementById('bindDeviceCheck').checked;
+
+            if (!shop) {
+                alert(isEn ? "Please enter shop or shopkeeper name." : "براہ کرم دکان یا دکان دار کا نام لکھیں۔");
+                return;
+            }
+
+            if (!key) {
+                generateRandomKey();
+                key = document.getElementById('customPassKey').value.trim();
+            }
+
+            if (key === ADMIN_PASSWORD || passKeysList.some(item => item.key === key)) {
+                alert(isEn ? "This pass key already exists. Please use another." : "یہ پاس کی پہلے سے موجود ہے، براہ کرم کوئی اور پاس کی بنائیں۔");
+                return;
+            }
+
+            const dateStr = getTodayFormatted();
+            const newShopObj = {
+                id: "shop_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+                shop,
+                key,
+                phone,
+                date: dateStr,
+                active: true,
+                deviceLocked,
+                boundDeviceId: ""
+            };
+
+            passKeysList.unshift(newShopObj);
+            safeSave('royal_pass_keys', passKeysList);
+            pushPassKeysToCloud(passKeysList);
+
+            document.getElementById('shopOwnerName').value = '';
+            document.getElementById('customPassKey').value = '';
+            document.getElementById('shopOwnerPhone').value = '';
+
+            renderPassKeys();
+            alert(isEn ? `Shop & Pass key created: ${key}` : `دکان اور پاس کی بن گئی ہے: ${key}`);
+        }
+
+        function toggleShopStatus(index) {
+            if (currentRole !== "admin" || !passKeysList[index]) return;
+            passKeysList[index].active = passKeysList[index].active === false ? true : false;
+            safeSave('royal_pass_keys', passKeysList);
+            pushPassKeysToCloud(passKeysList);
+            renderPassKeys();
+        }
+
+        function resetShopDevice(index) {
+            if (currentRole !== "admin" || !passKeysList[index]) return;
+            passKeysList[index].boundDeviceId = "";
+            safeSave('royal_pass_keys', passKeysList);
+            pushPassKeysToCloud(passKeysList);
+            renderPassKeys();
+            alert("اس دکان کی ڈیوائس بائنڈنگ ری سیٹ کر دی گئی ہے۔ اب نئے فون/براؤزر سے پہلی لاگ ان پر نیا ڈیوائس لاک ہو جائے گا۔");
+        }
+
+        function renderPassKeys() {
+            if (currentRole !== "admin") return;
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const tbody = document.getElementById('keysTableBody');
+            tbody.innerHTML = '';
+
+            if (passKeysList.length === 0) {
+                const row = tbody.insertRow();
+                const cell = row.insertCell(0);
+                cell.colSpan = 3;
+                cell.innerText = isEn ? "No shops or pass keys created yet." : "ابھی کوئی دکان یا پاس کی نہیں بنائی گئی۔";
+                return;
+            }
+
+            passKeysList.forEach((item, index) => {
+                const isActive = item.active !== false;
+                const statusBadge = isActive
+                    ? `<span class="status-active">${isEn ? 'Active' : 'فعال'}</span>`
+                    : `<span class="status-suspended">${isEn ? 'Suspended' : 'معطل'}</span>`;
+                const devInfo = item.deviceLocked === true
+                    ? (item.boundDeviceId ? `<br><small style="color:#1565c0;">🔒 Bound</small>` : `<br><small style="color:#6d4c41;">🔓 Ready</small>`)
+                    : `<br><small style="color:#2e7d32;">🌐 Open Access</small>`;
+
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td><b>${item.shop}</b><br>${statusBadge}<br><small>${item.date}</small></td>
+                    <td><span class="key-badge">${item.key}</span>${devInfo}</td>
+                    <td>
+                        <button type="button" class="btn-small" style="background:#1976d2;" onclick="copyKey('${item.key}')">${isEn ? 'Copy' : 'کاپی'}</button>
+                        <button type="button" class="btn-small" style="background:#25d366;" onclick="shareKeyWhatsApp(${index})">WA</button>
+                        <button type="button" class="btn-small" style="background:${isActive ? '#e65100' : '#2e7d32'};" onclick="toggleShopStatus(${index})">${isActive ? (isEn ? 'Block' : 'معطل') : (isEn ? 'Allow' : 'فعال')}</button>
+                        <button type="button" class="btn-small" style="background:#455a64;" onclick="resetShopDevice(${index})">${isEn ? 'Reset Dev' : 'ری سیٹ'}</button>
+                        <button type="button" class="btn-small" style="background:#d9534f;" onclick="deletePassKey(${index})">${isEn ? 'Del' : 'حذف'}</button>
+                    </td>
+                `;
+            });
+        }
+
+        function copyKey(key) {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(key).then(() => {
+                    alert(isEn ? `Copied: ${key}` : `پاس کی کاپی ہو گئی: ${key}`);
+                }).catch(() => {
+                    prompt(isEn ? "Copy this pass key:" : "یہ پاس کی کاپی کر لیں:", key);
+                });
+            } else {
+                prompt(isEn ? "Copy this pass key:" : "یہ پاس کی کاپی کر لیں:", key);
+            }
+        }
+
+        function shareKeyWhatsApp(index) {
+            const item = passKeysList[index];
+            const inviteLink = buildShareLink(item);
+            const text = `السلام علیکم! *${item.shop}* کے لیے رائل ڈیجیٹل بلنگ کی پاس کی:\n🔑 Pass Key: *${item.key}*\n🔗 براہ راست لاگ ان لنک: ${inviteLink}`;
+            const targetPhone = cleanPhoneNumber(item.phone);
+            const url = targetPhone
+                ? `https://wa.me/${targetPhone}?text=` + encodeURIComponent(text)
+                : `https://wa.me/?text=` + encodeURIComponent(text);
+            window.open(url, '_blank');
+        }
+
+        function deletePassKey(index) {
+            if (currentRole !== "admin") return;
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const msg = isEn ? `Delete pass key for "${passKeysList[index].shop}"?` : `کیا آپ "${passKeysList[index].shop}" کی پاس کی ختم کرنا چاہتے ہیں؟`;
+            if (confirm(msg)) {
+                passKeysList.splice(index, 1);
+                safeSave('royal_pass_keys', passKeysList);
+                pushPassKeysToCloud(passKeysList);
+                renderPassKeys();
+            }
+        }
+
+        async function saveStock() {
+            await stopScanner();
+            const code = document.getElementById('stockCode').value.trim() || ("ITEM-" + Date.now().toString().slice(-4));
+            const name = document.getElementById('stockName').value.trim();
+            const price = parseFloat(document.getElementById('stockPrice').value);
+            const qty = parseInt(document.getElementById('stockQty').value);
+
+            if (!name || isNaN(price) || isNaN(qty)) {
+                alert("براہ کرم آئٹم کا نام، قیمت اور تعداد درست درج کریں۔");
+                return;
+            }
+
+            const existingIndex = inventory.findIndex(i => i.code === code || i.name.toLowerCase() === name.toLowerCase());
+            if (existingIndex > -1) {
+                inventory[existingIndex].name = name;
+                inventory[existingIndex].price = price;
+                inventory[existingIndex].qty += qty;
+            } else {
+                inventory.push({ code, name, price, qty });
+            }
+
+            saveShopInventory();
+            document.getElementById('stockCode').value = '';
+            document.getElementById('stockName').value = '';
+            document.getElementById('stockPrice').value = '';
+            document.getElementById('stockQty').value = '';
+            renderStock();
+            alert("اسٹاک محفوظ ہو گیا ہے!");
+        }
+
+        function renderStock() {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const tbody = document.getElementById('stockTableBody');
+            const select = document.getElementById('selectStockItem');
+            tbody.innerHTML = '';
+            select.innerHTML = isEn ? '<option value="">-- Select item from stock --</option>' : '<option value="">-- اسٹاک سے آئٹم منتخب کریں --</option>';
+
+            inventory.forEach((item, index) => {
+                const qtyDisplay = item.qty <= 5 ? `<span class="badge-low">${item.qty}</span>` : item.qty;
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td><b>${item.name}</b><br><small>${item.code}</small></td>
+                    <td>${item.price}</td>
+                    <td>${qtyDisplay}</td>
+                    <td><button type="button" onclick="deleteStock(${index})" style="background:red; color:white; border:none; padding:4px 6px; border-radius:4px;">${isEn ? 'Del' : 'حذف'}</button></td>
+                `;
+
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.text = isEn ? `${item.name} (Price: ${item.price} | Left: ${item.qty})` : `${item.name} (قیمت: ${item.price} | بقایا: ${item.qty})`;
+                select.appendChild(opt);
+            });
+        }
+
+        function deleteStock(index) {
+            if (confirm("کیا آپ واقعی اس آئٹم کو اسٹاک سے ختم کرنا چاہتے ہیں؟")) {
+                inventory.splice(index, 1);
+                saveShopInventory();
+                renderStock();
+            }
+        }
+
+        function fillFromStock() {
+            const idx = document.getElementById('selectStockItem').value;
+            if (idx === "") return;
+            const item = inventory[idx];
+            document.getElementById('billItemCode').value = item.code;
+            document.getElementById('billItemName').value = item.name;
+            document.getElementById('billItemPrice').value = item.price;
+            document.getElementById('billItemQty').value = 1;
+        }
+
+        function addToBill() {
+            const code = document.getElementById('billItemCode').value;
+            const name = document.getElementById('billItemName').value.trim();
+            const price = parseFloat(document.getElementById('billItemPrice').value);
+            const qty = parseInt(document.getElementById('billItemQty').value) || 1;
+
+            if (!name || isNaN(price) || qty <= 0) {
+                alert("براہ کرم آئٹم اور قیمت درج کریں۔");
+                return;
+            }
+
+            currentBill.push({ code, name, price, qty, total: price * qty });
+            renderBill();
+
+            document.getElementById('billItemCode').value = '';
+            document.getElementById('billItemName').value = '';
+            document.getElementById('billItemPrice').value = '';
+            document.getElementById('billItemQty').value = 1;
+            document.getElementById('selectStockItem').value = '';
+        }
+
+        function renderBill() {
+            const tbody = document.getElementById('billTableBody');
+            tbody.innerHTML = '';
+            let grand = 0;
+
+            currentBill.forEach((item, index) => {
+                grand += item.total;
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.qty} × ${item.price}</td>
+                    <td><b>${item.total}</b></td>
+                    <td><button type="button" onclick="removeBillItem(${index})" style="background:red; color:white; border:none; padding:3px 6px; border-radius:4px;">X</button></td>
+                `;
+            });
+            document.getElementById('grandTotal').innerText = grand;
+        }
+
+        function removeBillItem(index) {
+            currentBill.splice(index, 1);
+            renderBill();
+        }
+
+        function buildSlipText(customerEntry, latestRecord) {
+            const shopTitle = currentRole === "shop" ? (activeShopName || "Royal Cold Point") : "رائل ڈیجیٹل بلنگ";
+            const nowDate = getTodayFormatted();
+            let lines = [];
+            lines.push(`*${shopTitle}*`);
+            lines.push(`گاہک: *${customerEntry.customer}*`);
+            if (customerEntry.phone) {
+                lines.push(`فون: ${customerEntry.phone}`);
+            }
+            lines.push(`تاریخ: ${nowDate}`);
+            lines.push(`------------------------`);
+
+            if (latestRecord) {
+                if (latestRecord.type === "payment") {
+                    lines.push(`*وصول شدہ رقم (${latestRecord.date}):* -${latestRecord.amount} روپیہ`);
+                    lines.push(`------------------------`);
+                } else if (Array.isArray(latestRecord.items) && latestRecord.items.length > 0) {
+                    lines.push(`*خریداری (${latestRecord.date} - ${latestRecord.amount} روپیہ):*`);
+                    latestRecord.items.forEach(it => {
+                        lines.push(`• ${it.name} (${it.qty} × ${it.price}) = ${it.total}`);
+                    });
+                    lines.push(`------------------------`);
+                }
+            }
+
+            if (Array.isArray(customerEntry.entries) && customerEntry.entries.length > 0) {
+                lines.push(`*روزانہ کھاتہ تفصیل:*`);
+                customerEntry.entries.forEach((en, idx) => {
+                    if (en.type === "payment") {
+                        lines.push(`${idx + 1}. [${en.date}] وصولی جمع: *-${en.amount}*`);
+                    } else {
+                        const itemNames = Array.isArray(en.items) && en.items.length > 0
+                            ? en.items.map(x => `${x.name} (${x.qty})`).join(", ")
+                            : "متفرق خریداری";
+                        lines.push(`${idx + 1}. [${en.date}] ${itemNames}: *+${en.amount}*`);
+                    }
+                });
+                lines.push(`------------------------`);
+            }
+
+            lines.push(`*کل بقایا ادھار: ${customerEntry.amount} روپیہ*`);
+            return lines.join("\n");
+        }
+
+        function openCustomerSlip(index) {
+            const entry = udhaarList[index];
+            if (!entry) return;
+            const latest = Array.isArray(entry.entries) && entry.entries.length > 0
+                ? entry.entries[entry.entries.length - 1]
+                : null;
+            const box = document.getElementById('slipPreviewBox');
+            const area = document.getElementById('slipTextArea');
+            document.getElementById('slipTargetPhone').value = entry.phone || "";
+            area.value = buildSlipText(entry, latest);
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function openPartialRecovery(index) {
+            const entry = udhaarList[index];
+            if (!entry) return;
+            document.getElementById('partialCustIndex').value = index;
+            document.getElementById('partialCustInfo').innerText =
+                `گاہک: ${entry.customer} | موجودہ بقایا: ${entry.amount} روپیہ`;
+            document.getElementById('partialPaidAmount').value = '';
+            document.getElementById('partialDateInput').value = '';
+            const box = document.getElementById('partialRecoveryBox');
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closePartialBox() {
+            document.getElementById('partialRecoveryBox').style.display = 'none';
+            document.getElementById('partialPaidAmount').value = '';
+            document.getElementById('partialDateInput').value = '';
+        }
+
+        function applyPartialRecovery() {
+            const idx = parseInt(document.getElementById('partialCustIndex').value, 10);
+            const paidVal = parseFloat(document.getElementById('partialPaidAmount').value);
+            const customDate = document.getElementById('partialDateInput').value.trim();
+
+            if (isNaN(idx) || !udhaarList[idx]) return;
+            if (isNaN(paidVal) || paidVal <= 0) {
+                alert("براہ کرم جمع شدہ درست رقم لکھیں۔");
+                return;
+            }
+
+            const entry = udhaarList[idx];
+            const currentBalance = parseFloat(entry.amount) || 0;
+            const effectivePaid = Math.min(currentBalance, paidVal);
+            const remaining = Math.max(0, currentBalance - paidVal);
+            const actionDate = customDate || getTodayFormatted();
+
+            if (!Array.isArray(entry.entries)) {
+                entry.entries = [];
+            }
+
+            const paymentRecord = {
+                type: "payment",
+                amount: effectivePaid,
+                date: actionDate,
+                items: []
+            };
+            entry.entries.push(paymentRecord);
+            entry.amount = remaining;
+            entry.date = actionDate;
+
+            if (remaining <= 0) {
+                if (confirm(`"${entry.customer}" کا پورا ادھار (${currentBalance} روپیہ) ادا ہو گیا ہے۔ کیا کھاتہ فہرست سے ختم کر دیں؟`)) {
+                    udhaarList.splice(idx, 1);
+                    saveShopUdhaar();
+                    closePartialBox();
+                    document.getElementById('slipPreviewBox').style.display = 'none';
+                    renderUdhaar();
+                    alert("کھاتہ مکمل وصول کر کے ختم کر دیا گیا ہے!");
+                    return;
+                }
+            }
+
+            saveShopUdhaar();
+            closePartialBox();
+            renderUdhaar();
+
+            document.getElementById('slipTargetPhone').value = entry.phone || "";
+            document.getElementById('slipTextArea').value = buildSlipText(entry, paymentRecord);
+            document.getElementById('slipPreviewBox').style.display = 'block';
+
+            alert(`جزوی وصولی درج ہو گئی!\nپہلے بقایا: ${currentBalance} روپیہ\nوصول رقم: ${effectivePaid} روپیہ\nباقی بقایا: ${remaining} روپیہ\nتاریخ: ${actionDate}`);
+        }
+
+        function copySlipText() {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const text = document.getElementById('slipTextArea').value;
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert(isEn ? "Slip copied!" : "سلپ کاپی ہو گئی ہے!");
+                }).catch(() => {
+                    alert(isEn ? "Copy text from box." : "باکس سے متن کاپی کر لیں۔");
+                });
+            } else {
+                alert(isEn ? "Copy text from box." : "باکس سے متن کاپی کر لیں۔");
+            }
+        }
+
+        function sendSlipWhatsApp() {
+            const text = document.getElementById('slipTextArea').value.trim();
+            if (!text) return;
+            const phone = cleanPhoneNumber(document.getElementById('slipTargetPhone').value);
+            const url = phone
+                ? `https://wa.me/${phone}?text=` + encodeURIComponent(text)
+                : `https://wa.me/?text=` + encodeURIComponent(text);
+            window.open(url, '_blank');
+        }
+
+        async function completeSale(type) {
+            await stopScanner();
+            if (currentBill.length === 0) {
+                alert("بل خالی ہے! پہلے آئٹمز شامل کریں۔");
+                return;
+            }
+
+            const rawCustName = document.getElementById('custName').value.trim().replace(/\s+/g, " ");
+            const rawCustPhone = document.getElementById('custPhone').value.trim();
+            const totalBill = currentBill.reduce((sum, item) => sum + item.total, 0);
+            const purchasedItems = currentBill.map(it => ({
+                name: it.name,
+                price: it.price,
+                qty: it.qty,
+                total: it.total
+            }));
+
+            if (type === 'udhaar' && !rawCustName) {
+                alert("ادھار کھاتہ میں ڈالنے کے لیے گاہک کا نام لکھنا ضروری ہے!");
+                return;
+            }
+
+            currentBill.forEach(bItem => {
+                const invItem = inventory.find(i => (bItem.code && i.code === bItem.code) || i.name === bItem.name);
+                if (invItem) {
+                    invItem.qty = Math.max(0, invItem.qty - bItem.qty);
+                }
+            });
+            saveShopInventory();
+
+            if (type === 'udhaar') {
+                const today = getTodayFormatted();
+                const normKey = normalizeCustomerName(rawCustName);
+                let existingIdx = udhaarList.findIndex(u => normalizeCustomerName(u.customer) === normKey);
+                const newPurchaseRecord = {
+                    type: "credit",
+                    amount: totalBill,
+                    date: today,
+                    items: purchasedItems
+                };
+
+                if (existingIdx > -1) {
+                    udhaarList[existingIdx].amount = (parseFloat(udhaarList[existingIdx].amount) || 0) + totalBill;
+                    udhaarList[existingIdx].date = today;
+                    if (rawCustPhone) {
+                        udhaarList[existingIdx].phone = rawCustPhone;
+                    }
+                    if (!Array.isArray(udhaarList[existingIdx].entries)) {
+                        udhaarList[existingIdx].entries = [];
+                    }
+                    udhaarList[existingIdx].entries.push(newPurchaseRecord);
+                } else {
+                    udhaarList.push({
+                        customer: rawCustName,
+                        phone: rawCustPhone,
+                        amount: totalBill,
+                        date: today,
+                        entries: [newPurchaseRecord]
+                    });
+                    existingIdx = udhaarList.length - 1;
+                }
+
+                udhaarList = normalizeUdhaarEntries(udhaarList);
+                existingIdx = udhaarList.findIndex(u => normalizeCustomerName(u.customer) === normKey);
+                saveShopUdhaar();
+
+                const updatedEntry = udhaarList[existingIdx];
+                document.getElementById('slipTargetPhone').value = updatedEntry.phone || "";
+                document.getElementById('slipTextArea').value = buildSlipText(updatedEntry, newPurchaseRecord);
+                document.getElementById('slipPreviewBox').style.display = 'block';
+
+                alert(`ادھار پرانے کھاتہ میں جمع ہو گیا!\nگاہک: ${updatedEntry.customer}\nتاریخ: ${today}\nاس بار کی رقم: ${totalBill} روپیہ\nکل بقایا ادھار: ${updatedEntry.amount} روپیہ`);
+            } else {
+                alert(`نقد بل مکمل ہو گیا!\nکل رقم: ${totalBill} روپیہ\nاسٹاک میں سے آئٹمز مائنس کر دیے گئے ہیں۔`);
+            }
+
+            currentBill = [];
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            renderBill();
+            renderStock();
+            renderUdhaar();
+        }
+
+        function renderUdhaar() {
+            const isEn = document.getElementById('langSelect').value === 'en';
+            const tbody = document.getElementById('udhaarTableBody');
+            tbody.innerHTML = '';
+            let sum = 0;
+
+            udhaarList.forEach((entry, index) => {
+                const amt = parseFloat(entry.amount) || 0;
+                sum += amt;
+                const phoneLine = entry.phone ? `<br><small style="color:#546e7a;">📞 ${entry.phone}</small>` : "";
+                const countBadge = Array.isArray(entry.entries) && entry.entries.length > 1
+                    ? `<br><small style="color:#00796b;">(${entry.entries.length} اندراجات)</small>`
+                    : "";
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td><b>${entry.customer}</b>${phoneLine}${countBadge}</td>
+                    <td style="color:#c62828; font-weight:bold;">${amt}</td>
+                    <td><small>${entry.date}</small></td>
+                    <td>
+                        <button type="button" onclick="openPartialRecovery(${index})" class="btn-small" style="background:#ef6c00;">${isEn ? 'Partial' : 'جزوی'}</button>
+                        <button type="button" onclick="openCustomerSlip(${index})" class="btn-small" style="background:#00796b;">${isEn ? 'Slip/WA' : 'بل/WA'}</button>
+                        <button type="button" onclick="clearUdhaar(${index})" class="btn-small" style="background:#2e7d32;">${isEn ? 'Paid' : 'وصول'}</button>
+                    </td>
+                `;
+            });
+            document.getElementById('totalUdhaarSum').innerText = sum;
+        }
+
+        function clearUdhaar(index) {
+            if (confirm(`کیا "${udhaarList[index].customer}" سے ${udhaarList[index].amount} روپیہ ادھار وصول ہو گیا ہے؟`)) {
+                udhaarList.splice(index, 1);
+                saveShopUdhaar();
+                closePartialBox();
+                document.getElementById('slipPreviewBox').style.display = 'none';
+                renderUdhaar();
+            }
+        }
+
+        function changeLanguage() {
+            const lang = document.getElementById('langSelect').value;
+            const isEn = lang === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'ur';
+            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+
+            if (isEn) {
+                document.getElementById('appTitle').innerText = currentRole === "shop" ? (activeShopName || "Royal Cold Point") : "Royal Digital Billing";
+                document.getElementById('lockMsg').innerHTML = "⚠️ Multi-Shop Secure Access<br>Enter admin password or shop pass key.";
+                document.getElementById('passKey').placeholder = "Enter Password or Pass Key";
+                document.getElementById('unlockBtn').innerText = "Unlock App";
+                document.getElementById('waBtn').innerText = "Contact on WhatsApp";
+                document.getElementById('installBtn').innerText = "📲 Install App on Mobile";
+                document.getElementById('installTip').innerHTML = "If the install prompt doesn't open automatically, tap ⋮ in Chrome and select <b>Install app</b> or <b>Add to Home screen</b>.";
+                document.getElementById('storageStatusNote').innerText = "🛡️ Multi-Shop Access Active: Shop data and pass key security are protected.";
+                document.getElementById('tabBill').innerText = "🧾 Billing";
+                document.getElementById('tabStock').innerText = "📦 Stock";
+                document.getElementById('tabUdhaar').innerText = "📒 Credit";
+                document.getElementById('tabKeys').innerText = "🏪 Multi-Shop / Keys";
+                document.getElementById('custName').placeholder = "Enter Customer Name (Required for Credit)";
+                document.getElementById('custPhone').placeholder = "Mobile No. (e.g. 03001234567)";
+                document.getElementById('btnScanBill').innerText = "📷 Scan Barcode for Bill";
+                document.getElementById('billItemName').placeholder = "Item Name";
+                document.getElementById('billItemPrice').placeholder = "Price";
+                document.getElementById('billItemQty').placeholder = "Qty";
+                document.getElementById('btnAddBill').innerText = "➕ Add to Bill";
+                document.getElementById('thBItem').innerText = "Item";
+                document.getElementById('thBQty').innerText = "Qty";
+                document.getElementById('thBPrice').innerText = "Total";
+                document.getElementById('thBAct').innerText = "Del";
+                document.getElementById('lblTotal').innerText = "Grand Total:";
+                document.getElementById('lblRs').innerText = "PKR";
+                document.getElementById('btnCash').innerText = "💵 Cash Sale";
+                document.getElementById('btnUdhaar').innerText = "📒 Save Credit";
+                document.getElementById('stockHeading').innerText = "Add / Update Stock";
+                document.getElementById('btnScanStock').innerText = "📷 Scan Barcode";
+                document.getElementById('stockCode').placeholder = "Barcode Number (or leave blank)";
+                document.getElementById('stockName').placeholder = "Item Name (e.g., Coke 1.5L)";
+                document.getElementById('stockPrice').placeholder = "Unit Price";
+                document.getElementById('stockQty').placeholder = "Total Stock Qty";
+                document.getElementById('btnSaveStock').innerText = "💾 Save Stock";
+                document.getElementById('thSName').innerText = "Item / Code";
+                document.getElementById('thSPrice').innerText = "Price";
+                document.getElementById('thSQty').innerText = "Stock Left";
+                document.getElementById('thSAct').innerText = "Action";
+                document.getElementById('udhaarHeading').innerText = "Customer Credit Ledger";
+                document.getElementById('lblTotalUdhaar').innerText = "Total Pending Credit:";
+                document.getElementById('lblRs2').innerText = "PKR";
+                document.getElementById('thUCust').innerText = "Customer / Phone";
+                document.getElementById('thUAmount').innerText = "Balance";
+                document.getElementById('thUDate').innerText = "Last Date";
+                document.getElementById('thUAct').innerText = "Action";
+                document.getElementById('partialHeading').innerText = "💰 Partial Payment Recovery";
+                document.getElementById('partialPaidAmount').placeholder = "Enter received amount (e.g. 3000)";
+                document.getElementById('partialDateInput').placeholder = "Date (leave blank for today)";
+                document.getElementById('btnApplyPartial').innerText = "✅ Deduct from Balance";
+                document.getElementById('btnCancelPartial').innerText = "✖ Close";
+                document.getElementById('slipHeading').innerText = "🧾 Customer Bill / Credit Slip";
+                document.getElementById('btnCopySlip').innerText = "📋 Copy Slip";
+                document.getElementById('btnSendSlipWA').innerText = "📲 Send on WhatsApp";
+                document.getElementById('keysHeading').innerText = "Multi-Shop Admin & Secure Access";
+                document.getElementById('shopOwnerName').placeholder = "Shop Name (e.g., Royal Cold Point / Ali Store)";
+                document.getElementById('customPassKey').placeholder = "Pass Key (leave blank for auto)";
+                document.getElementById('btnGenKey').innerText = "🎲 Auto";
+                document.getElementById('shopOwnerPhone').placeholder = "Shopkeeper WhatsApp (Optional, e.g., 923001234567)";
+                document.getElementById('lblBindDevice').innerText = "🔒 Enable Device Binding (restrict to single device/browser)";
+                document.getElementById('btnCreateKey').innerText = "🔑 Save Shop & Pass Key";
+                document.getElementById('thKShop').innerText = "Shop / Status";
+                document.getElementById('thKKey').innerText = "Key / Device";
+                document.getElementById('thKAct').innerText = "Controls";
+                document.getElementById('backupHeading').innerText = "🛡️ Stock & Credit Data Security (Backup / Restore)";
+                document.getElementById('btnExportBackup').innerText = "📤 Create Backup";
+                document.getElementById('btnDownloadBackup').innerText = "💾 Save File";
+                document.getElementById('btnImportBackup').innerText = "📥 Restore Backup";
+                document.getElementById('backupText').placeholder = "Backup code will appear here or paste a saved backup code to restore...";
+                document.getElementById('btnLogout').innerText = "🔒 Lock / Logout";
+            } else {
+                document.getElementById('appTitle').innerText = currentRole === "shop" ? (activeShopName || "Royal Cold Point") : "رائل ڈیجیٹل بلنگ";
+                document.getElementById('lockMsg').innerHTML = "⚠️ Multi-Shop Secure Access<br>ایڈمن پاسورڈ یا دکان کی پاس کی درج کریں۔";
+                document.getElementById('passKey').placeholder = "پاسورڈ یا پاس کی درج کریں";
+                document.getElementById('unlockBtn').innerText = "ایپ ان لاک کریں";
+                document.getElementById('waBtn').innerText = "واٹس ایپ پر رابطہ کریں";
+                document.getElementById('installBtn').innerText = "📲 ایپ موبائل میں انسٹال کریں";
+                document.getElementById('installTip').innerHTML = "اگر انسٹال بٹن خود بخود پرامپٹ نہ کرے، تو کروم کے اوپر ⋮ مینو میں جا کر <b>Install app</b> یا <b>Add to Home screen</b> دبائیں۔";
+                document.getElementById('storageStatusNote').innerText = "🛡️ Multi-Shop Access Active: ہر دکان کا ڈیٹا اور پاس کی سیکیورٹی محفوظ ہے۔";
+                document.getElementById('tabBill').innerText = "🧾 بلنگ";
+                document.getElementById('tabStock').innerText = "📦 اسٹاک";
+                document.getElementById('tabUdhaar').innerText = "📒 ادھار";
+                document.getElementById('tabKeys').innerText = "🏪 ملٹی شاپ / کیز";
+                document.getElementById('custName').placeholder = "گاہک کا نام درج کریں (ادھار کے لیے ضروری)";
+                document.getElementById('custPhone').placeholder = "موبائل نمبر (مثلاً 03001234567)";
+                document.getElementById('btnScanBill').innerText = "📷 بارکوڈ سکین کر کے بل بنائیں";
+                document.getElementById('billItemName').placeholder = "آئٹم کا نام";
+                document.getElementById('billItemPrice').placeholder = "قیمت";
+                document.getElementById('billItemQty').placeholder = "تعداد";
+                document.getElementById('btnAddBill').innerText = "➕ بل میں شامل کریں";
+                document.getElementById('thBItem').innerText = "آئٹم";
+                document.getElementById('thBQty').innerText = "تعداد";
+                document.getElementById('thBPrice').innerText = "کل";
+                document.getElementById('thBAct').innerText = "حذف";
+                document.getElementById('lblTotal').innerText = "کل بل:";
+                document.getElementById('lblRs').innerText = "روپیہ";
+                document.getElementById('btnCash').innerText = "💵 نقد بل مکمل کریں";
+                document.getElementById('btnUdhaar').innerText = "📒 ادھار کھاتہ میں ڈالیں";
+                document.getElementById('stockHeading').innerText = "نیا اسٹاک درج یا اپ ڈیٹ کریں";
+                document.getElementById('btnScanStock').innerText = "📷 بارکوڈ سکین کریں";
+                document.getElementById('stockCode').placeholder = "بارکوڈ نمبر (یا خالی چھوڑیں)";
+                document.getElementById('stockName').placeholder = "آئٹم کا نام (مثلاً: کوک 1.5 لیٹر)";
+                document.getElementById('stockPrice').placeholder = "فی عدد قیمت";
+                document.getElementById('stockQty').placeholder = "کل تعداد (اسٹاک)";
+                document.getElementById('btnSaveStock').innerText = "💾 اسٹاک محفوظ کریں";
+                document.getElementById('thSName').innerText = "آئٹم / کوڈ";
+                document.getElementById('thSPrice').innerText = "قیمت";
+                document.getElementById('thSQty').innerText = "بقایا اسٹاک";
+                document.getElementById('thSAct').innerText = "عمل";
+                document.getElementById('udhaarHeading').innerText = "گاہکوں کے ادھار کی فہرست";
+                document.getElementById('lblTotalUdhaar').innerText = "کل واجب الادا ادھار:";
+                document.getElementById('lblRs2').innerText = "روپیہ";
+                document.getElementById('thUCust').innerText = "گاہک / فون";
+                document.getElementById('thUAmount').innerText = "بقایا رقم";
+                document.getElementById('thUDate').innerText = "آخری تاریخ";
+                document.getElementById('thUAct').innerText = "عمل";
+                document.getElementById('partialHeading').innerText = "💰 جزوی وصولی (رقم منفی کریں)";
+                document.getElementById('partialPaidAmount').placeholder = "وصول شدہ رقم درج کریں (مثلاً 3000)";
+                document.getElementById('partialDateInput').placeholder = "تاریخ (خالی چھوڑیں تو آج کی تاریخ لگے گی)";
+                document.getElementById('btnApplyPartial').innerText = "✅ بقایا میں سے منفی کریں";
+                document.getElementById('btnCancelPartial').innerText = "✖ بند کریں";
+                document.getElementById('slipHeading').innerText = "🧾 گاہک کی بل / ادھار سلپ";
+                document.getElementById('btnCopySlip').innerText = "📋 سلپ کاپی کریں";
+                document.getElementById('btnSendSlipWA').innerText = "📲 واٹس ایپ پر بھیجیں";
+                document.getElementById('keysHeading').innerText = "Multi-Shop Admin & Secure Access";
+                document.getElementById('shopOwnerName').placeholder = "دکان کا نام (مثلاً: Royal Cold Point / علی سٹور)";
+                document.getElementById('customPassKey').placeholder = "پاس کی (خالی چھوڑیں تو خود بنے گی)";
+                document.getElementById('btnGenKey').innerText = "🎲 خود بنائیں";
+                document.getElementById('shopOwnerPhone').placeholder = "دکان دار کا واٹس ایپ نمبر (اختیاری، مثلاً: 923001234567)";
+                document.getElementById('lblBindDevice').innerText = "🔒 ڈیوائس بائنڈنگ فعال رکھیں (صرف ایک ہی ڈیوائس/براؤزر تک محدود)";
+                document.getElementById('btnCreateKey').innerText = "🔑 دکان اور پاس کی محفوظ کریں";
+                document.getElementById('thKShop').innerText = "دکان / حالت";
+                document.getElementById('thKKey').innerText = "پاس کی / ڈیوائس";
+                document.getElementById('thKAct').innerText = "کنٹرول";
+                document.getElementById('backupHeading').innerText = "🛡️ اسٹاک اور ادھار ڈیٹا سیکیورٹی (Backup / Restore)";
+                document.getElementById('btnExportBackup').innerText = "📤 بیک اپ بنائیں";
+                document.getElementById('btnDownloadBackup').innerText = "💾 فائل محفوظ کریں";
+                document.getElementById('btnImportBackup').innerText = "📥 بیک اپ واپس لائیں";
+                document.getElementById('backupText').placeholder = "بیک اپ کوڈ یہاں ظاہر ہوگا یا پرانا بیک اپ کوڈ یہاں پیسٹ کر کے واپس لائیں...";
+                document.getElementById('btnLogout').innerText = "🔒 لاک / لاگ آؤٹ کریں";
+            }
+            applyRolePermissions();
+            renderStock();
+            renderUdhaar();
+            if (currentRole === "admin") {
+                renderPassKeys();
+            }
+        }
+
+        (function attachUnlockHandler() {
+            const btn = document.getElementById('unlockBtn');
+            if (btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    unlockApp(false);
+                });
+            }
+        })();
+        checkInviteFromUrl();
+    </script>
+
+</body>
+</html>
